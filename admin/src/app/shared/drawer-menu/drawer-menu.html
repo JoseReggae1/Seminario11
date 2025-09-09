@@ -1,0 +1,72 @@
+<mat-nav-list>
+  <mat-list-item
+    routerLink="/dashboard/home"
+    routerLinkActive="activeLink"
+    (click)="handleItemClick()"
+    tabindex="-1"
+  >
+    <span>
+      <mat-icon class="icon-margin">home</mat-icon>
+      Dashboard
+    </span>
+  </mat-list-item>
+
+  <mat-list-item
+    routerLink="/dashboard/productos"
+    routerLinkActive="activeLink"
+    (click)="handleItemClick()"
+    tabindex="-1"
+  >
+    <span>
+      <mat-icon class="icon-margin">table</mat-icon>
+      Productos
+    </span>
+  </mat-list-item>
+
+  <mat-list-item
+    routerLink="/dashboard/categorias"
+    routerLinkActive="activeLink"
+    (click)="handleItemClick()"
+    tabindex="-1"
+  >
+    <span>
+      <mat-icon class="icon-margin">table</mat-icon>
+      Categorias
+    </span>
+  </mat-list-item>
+
+    <mat-list-item (click)="toggleSubMenu('component')">
+      <span>
+        <mat-icon class="icon-margin">
+          https
+        </mat-icon >
+        Submenu
+        <div class="expand-submenu">
+          <mat-icon class="expand-icon">
+            {{subMenuOpen()==="component"?'expand_less':'expand_more'}}
+        </mat-icon>
+        </div>
+      </span>
+    </mat-list-item>
+    @if (subMenuOpen()==="component"){
+        <div class="submenu-content">
+            <mat-list-item>
+                <span class="style-menu">
+                    <mat-icon class="aricon-mgin">
+                        lista
+                    </mat-icon>
+                        submenu1
+                </span>
+            </mat-list-item>
+            <mat-list-item>
+                <span>
+                    <mat-icon class="icon-margin">
+                        lista
+                    </mat-icon>
+                        submenu2
+                </span>
+            </mat-list-item>
+        </div>
+    }
+  
+</mat-nav-list>
